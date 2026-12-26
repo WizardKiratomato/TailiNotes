@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>苔厘 v1.0.0 · 个人工作台</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <aside id="nav"></aside>
+    <main>
+      <section id="welcome">
+        <h3>连接本地学习记录</h3>
+        <p>
+          请用电脑上的 Edge 或 Chrome
+          打开本页，选择解压后同一文件夹里的「学习记录.json」，并允许编辑。连接后点击「新项目」开始。
+        </p>
+        <button id="resume" hidden onclick="connect(ref)">继续连接</button>
+        <button class="primary" onclick="connect()">选择数据文件</button>
+        <button onclick="backup()">导出当前副本</button>
+      </section>
+      <div id="disk"></div>
+      <div id="workspace">
+        <div class="line">
+          <input
+            id="search"
+            type="search"
+            placeholder="搜索所有项目、流程和知识…"
+          /><button onclick="projectForm()">＋ 新项目</button
+          ><button class="primary" onclick="note()">＋ 随手记</button>
+        </div>
+        <div id="view"></div>
+      </div>
+    </main>
+    <dialog id="modal"><form id="form"></form></dialog>
+    <input id="file" hidden type="file" accept=".json" />
+    <div id="msg" role="status"></div>
+    <dialog id="zoom" onclick="this.close()">
+      <img id="light" alt="放大查看" />
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
